@@ -1,0 +1,29 @@
+{
+  "1801": [],
+  "1802": [
+    {
+      "user": {
+        "login": "somebody"
+      },
+      "state": "APPROVED"
+    }
+  ],
+  "1803": [],
+  "1804": [
+    {
+      "user": {
+        "login": "hbelmiro"
+      },
+      "state": "CHANGES_REQUESTED"
+    }
+  ],
+  "1805": [],
+  "1806": [
+    {
+      "user": {
+        "login": "someone-else"
+      },
+      "state": "CHANGES_REQUESTED"
+    }
+  ]
+}

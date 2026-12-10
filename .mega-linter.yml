@@ -1,0 +1,53 @@
+# MegaLinter configuration
+# Docs: https://megalinter.github.io/latest/config/
+APPLY_FIXES: all
+ENABLE_LINTERS:
+  - PYTHON_TY # ty type checker (Astral)
+  - PYTHON_RUFF
+  - PYTHON_RUFF_FORMAT
+  - PYTHON_PYLINT
+  - GO_GOLANGCI_LINT # dagger module sources in .dagger/modules/ci
+  - SPELL_CSPELL
+  - COPYPASTE_JSCPD
+  - JSON_JSONLINT
+  - YAML_PRETTIER
+# Native mode (pre-commit hook, agent runs): fast subset, no Docker.
+# One-time setup: npx mega-linter-runner@beta --install-linters --release beta
+NATIVE_LINTERS:
+  - PYTHON_TY
+  - PYTHON_RUFF
+  - PYTHON_RUFF_FORMAT
+  - PYTHON_PYLINT
+  - GO_GOLANGCI_LINT
+  - SPELL_CSPELL
+  - COPYPASTE_JSCPD
+  - JSON_JSONLINT
+  - YAML_PRETTIER
+# The Go module lives in .dagger/modules/ci; from the workspace root only the
+# ./path/... pattern resolves it through go.work. MegaLinter already prepends
+# the `run` subcommand; rules come from .golangci.yml.
+GO_GOLANGCI_LINT_ARGUMENTS: >-
+  ./.dagger/modules/ci/...
+PYTHON_RUFF_FORMAT_ARGUMENTS: --config pyproject.toml
+# Rules live in pyproject [tool.ruff] — single source of truth for the
+# PyCharm-parity categories (ARG, C901, N, D included).
+PYTHON_RUFF_ARGUMENTS: --config pyproject.toml
+# pylint only for the flow analysis that Sonar/PyCharm add on top of ruff
+# (used-before-assignment).
+PYTHON_PYLINT_ARGUMENTS: >-
+  --disable=all
+  --enable=possibly-used-before-assignment,used-before-assignment,undefined-loop-variable
+# cspell: add project/domain words to cspell.json (words array), not here.
+COPYPASTE_JSCPD_ARGUMENTS: --threshold 30
+# Native ty runs in its own isolated venv; install the project there so
+# third-party imports (typer, httpx) resolve. cwd: workspace makes the
+# lockfile lookup (uv export --frozen) work in Docker mode too, where the
+# default cwd is the megalinter install dir, not the repo.
+PYTHON_TY_PRE_COMMANDS:
+  - command: "uv export --all-groups --frozen --no-emit-package pr-review-triage -o /tmp/pr-review-triage-ty-req.txt && uv pip install -r /tmp/pr-review-triage-ty-req.txt"
+    venv: ty
+    cwd: workspace
+    continue_if_failed: false
+DISABLE_ERRORS_LINTERS:
+  - YAML_PRETTIER
+  - COPYPASTE_JSCPD

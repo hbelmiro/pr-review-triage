@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "files": {
+    "cmd/ci-dispatch/main.go": "4d4103a49e6561c7547ef77d61bbd073296afbc5c3de3b35600a454921a5c95b",
+    "dagger.gen.go": "8627ca8b416d6fb7e3b23aaa6c3ef21f407cb7f8b1d5e6c07c5aef400e4d9b35",
+    "internal/dagger/dagger.gen.go": "36190ef62d223eedbe897eb7b291056028a2effe0dab69945388cedef97fc612",
+    "internal/dagger/entrypoint/main.dang": "3ad8e287dbe24ea985c5ca4c8dd73e216b87ee61d91a2b25c48883ce552670bb"
+  }
+}

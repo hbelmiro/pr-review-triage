@@ -1,0 +1,59 @@
+{
+  "total_count": 6,
+  "items": [
+    {
+      "number": 1801,
+      "title": "fix(backend): order recurring-run mode writes by generation",
+      "state": "open",
+      "draft": false,
+      "html_url": "https://github.com/example/repo/pull/1801",
+      "user": { "login": "alice" },
+      "labels": [{ "name": "size/XXL" }]
+    },
+    {
+      "number": 1802,
+      "title": "chore: add maintainer",
+      "state": "open",
+      "draft": false,
+      "html_url": "https://github.com/example/repo/pull/1802",
+      "user": { "login": "bob" },
+      "labels": [{ "name": "lgtm" }, { "name": "approved" }, { "name": "size/XS" }]
+    },
+    {
+      "number": 1803,
+      "title": "docs: WIP diagrams",
+      "state": "open",
+      "draft": true,
+      "html_url": "https://github.com/example/repo/pull/1803",
+      "user": { "login": "carol" },
+      "labels": []
+    },
+    {
+      "number": 1804,
+      "title": "fix: terminal-run immutability",
+      "state": "open",
+      "draft": false,
+      "html_url": "https://github.com/example/repo/pull/1804",
+      "user": { "login": "dave" },
+      "labels": []
+    },
+    {
+      "number": 1805,
+      "title": "deps: bump pre-commit",
+      "state": "open",
+      "draft": false,
+      "html_url": "https://github.com/example/repo/pull/1805",
+      "user": { "login": "dependabot[bot]" },
+      "labels": [{ "name": "dependencies" }]
+    },
+    {
+      "number": 1806,
+      "title": "fix(api): someone else is blocking this",
+      "state": "open",
+      "draft": false,
+      "html_url": "https://github.com/example/repo/pull/1806",
+      "user": { "login": "erin" },
+      "labels": []
+    }
+  ]
+}
