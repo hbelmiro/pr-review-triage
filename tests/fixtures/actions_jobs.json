@@ -1,0 +1,7 @@
+{
+  "total_count": 2,
+  "jobs": [
+    { "id": 1, "name": "sdk-unit-tests (3.10)", "conclusion": "failure" },
+    { "id": 2, "name": "sdk-unit-tests (3.13)", "conclusion": "cancelled" }
+  ]
+}

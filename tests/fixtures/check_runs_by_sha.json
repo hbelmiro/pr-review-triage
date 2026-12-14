@@ -1,0 +1,23 @@
+{
+  "aaa111": [
+    { "name": "sdk-unit-tests (3.10)", "status": "completed", "conclusion": "failure" },
+    { "name": "sdk-unit-tests (3.13)", "status": "completed", "conclusion": "cancelled" },
+    { "name": "image-build metadata-writer", "status": "completed", "conclusion": "failure" },
+    { "name": "queue-dispatch-guard", "status": "completed", "conclusion": "skipped" },
+    { "name": "build cache", "status": "completed", "conclusion": "success" }
+  ],
+  "bbb222": [
+    { "name": "recovery", "status": "completed", "conclusion": "skipped" }
+  ],
+  "ccc333": [],
+  "ddd444": [
+    { "name": "build cache", "status": "completed", "conclusion": "success" }
+  ],
+  "eee555": [
+    { "name": "sdk-unit-tests (3.10)", "status": "completed", "conclusion": "failure" },
+    { "name": "queue-dispatch-guard", "status": "completed", "conclusion": "skipped" }
+  ],
+  "fff666": [
+    { "name": "build cache", "status": "completed", "conclusion": "success" }
+  ]
+}

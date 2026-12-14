@@ -1,0 +1,7 @@
+{
+  "id": 1005,
+  "name": "CI Check",
+  "conclusion": "failure",
+  "status": "completed",
+  "html_url": "https://github.com/example/repo/actions/runs/1005"
+}

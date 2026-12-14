@@ -1,0 +1,49 @@
+[project]
+name = "pr-review-triage"
+version = "0.1.0"
+description = "Triage open PRs requesting a reviewer's review on a GitHub repo"
+readme = "README.md"
+authors = [
+    { name = "Helber Belmiro", email = "helber.belmiro@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.29.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+pr-review-triage = "pr_review_triage.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+]
+
+# Single source of truth for ruff lint + format. MegaLinter passes
+# --config pyproject.toml so these rules run identically in pre-commit and CI.
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# PyCharm-parity categories: unused args (ARG), complexity (C901), PEP 8
+# naming (N), docstrings (D) on top of the defaults.
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ARG", "C901", "N", "D"]
+ignore = ["D104", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+# tests: pytest fixtures activate by parameter (api_mock/monkeypatch);
+# test functions are self-describing, docstrings relaxed.
+"tests/*" = ["ARG001", "D100", "D101", "D102", "D103", "D105", "D107"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pytest.ini_options]
+# MegaLinter writes source copies under megalinter-reports/; do not collect them.
+testpaths = ["tests"]

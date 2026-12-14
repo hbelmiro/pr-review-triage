@@ -1,0 +1,92 @@
+{
+  "aaa111": {
+    "state": "success",
+    "total_count": 3,
+    "statuses": [
+      {
+        "context": "ci-passed",
+        "state": "success",
+        "target_url": "https://github.com/example/repo/actions/runs/1001"
+      },
+      {
+        "context": "merge-queue-admission",
+        "state": "pending",
+        "target_url": ""
+      },
+      {
+        "context": "tide",
+        "state": "pending",
+        "target_url": ""
+      }
+    ]
+  },
+  "bbb222": {
+    "state": "success",
+    "total_count": 2,
+    "statuses": [
+      {
+        "context": "ci-passed",
+        "state": "success",
+        "target_url": "https://github.com/example/repo/actions/runs/1002"
+      },
+      {
+        "context": "merge-queue-admission",
+        "state": "success",
+        "target_url": ""
+      }
+    ]
+  },
+  "ccc333": {
+    "state": "pending",
+    "total_count": 0,
+    "statuses": []
+  },
+  "ddd444": {
+    "state": "pending",
+    "total_count": 2,
+    "statuses": [
+      {
+        "context": "ci-passed",
+        "state": "pending",
+        "target_url": ""
+      },
+      {
+        "context": "merge-queue-admission",
+        "state": "pending",
+        "target_url": ""
+      }
+    ]
+  },
+  "eee555": {
+    "state": "failure",
+    "total_count": 3,
+    "statuses": [
+      {
+        "context": "ci-passed",
+        "state": "failure",
+        "target_url": "https://github.com/example/repo/actions/runs/1005"
+      },
+      {
+        "context": "merge-queue-admission",
+        "state": "pending",
+        "target_url": ""
+      },
+      {
+        "context": "tide",
+        "state": "pending",
+        "target_url": ""
+      }
+    ]
+  },
+  "fff666": {
+    "state": "success",
+    "total_count": 1,
+    "statuses": [
+      {
+        "context": "ci-passed",
+        "state": "success",
+        "target_url": "https://github.com/example/repo/actions/runs/1006"
+      }
+    ]
+  }
+}
