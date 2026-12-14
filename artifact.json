@@ -8,16 +8,9 @@
   "spec": {
     "entrypoint": "SKILL.md",
     "files": [
-      ".gitignore",
-      ".mega-linter.yml",
-      ".pre-commit-config.yaml",
       ".python-version",
-      "AGENTS.md",
       "README.md",
       "SKILL.md",
-      "cspell.json",
-      "docs/development.md",
-      "docs/triage-rules.md",
       "pyproject.toml",
       "src/pr_review_triage/__init__.py",
       "src/pr_review_triage/api.py",
@@ -25,19 +18,6 @@
       "src/pr_review_triage/cli.py",
       "src/pr_review_triage/py.typed",
       "src/pr_review_triage/render.py",
-      "tests/conftest.py",
-      "tests/fixtures/actions_jobs.json",
-      "tests/fixtures/actions_run.json",
-      "tests/fixtures/check_runs_by_sha.json",
-      "tests/fixtures/commit_statuses.json",
-      "tests/fixtures/pull_details.json",
-      "tests/fixtures/reviews.json",
-      "tests/fixtures/search_prs.json",
-      "tests/fixtures/user_login.json",
-      "tests/test_api.py",
-      "tests/test_classify.py",
-      "tests/test_cli.py",
-      "tests/test_render.py",
       "uv.lock"
     ]
   }
