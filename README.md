@@ -1,6 +1,6 @@
 # pr-review-triage
 
-A striatum-compatible Claude skill that triages open pull requests on a GitHub
+A striatum-compatible agent skill that triages open pull requests on a GitHub
 repository where you are a requested reviewer, classifying each PR as ready for
 review or not — with CI state, stale-badge resolution, and failing-check
 summaries.
@@ -25,26 +25,16 @@ Output is a markdown table, ready to relay in chat.
 
 ## Install
 
-From a git source (kind is inferred from `SKILL.md`; no manifest needed):
+Install the striatum CLI first: [github.com/hbelmiro/striatum](https://github.com/hbelmiro/striatum)
+(`brew install hbelmiro/striatum/striatum`).
 
 ```sh
-striatum install --target claude git:https://github.com/<org>/pr-review-triage.git@main
+striatum install --target <cursor|claude|codex> git:https://github.com/hbelmiro/pr-review-triage.git@main
 ```
 
-From OCI or a local path, `striatum pack` requires an `artifact.json` manifest
-at the skill root — create one only when distributing that way:
-
-```json
-{
-  "apiVersion": "striatum.dev/v1alpha2",
-  "kind": "Skill",
-  "metadata": { "name": "pr-review-triage", "version": "1.0.0" },
-  "spec": { "entrypoint": "SKILL.md", "files": ["SKILL.md"] }
-}
-```
-
-List `src/`, `tests/`, `docs/`, `AGENTS.md` and `uv.lock` in `spec.files` so
-packed installs carry the CLI.
+The `--target` value selects which agent's skill directory the skill is
+installed into. An `artifact.json` manifest is committed at the skill root, so
+`striatum pack`, OCI, and local-path installs work out of the box.
 
 Prerequisites (one-time):
 
@@ -53,8 +43,8 @@ Prerequisites (one-time):
 
 ## Usage
 
-Ask Claude: *"triage the PRs requesting my review on kubeflow/pipelines"*.
-Claude runs:
+Ask your agent: *"triage the PRs requesting my review on kubeflow/pipelines"*.
+The agent runs:
 
 ```sh
 uv run --project <skill-dir> pr-review-triage --repo kubeflow/pipelines
