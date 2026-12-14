@@ -1,0 +1,24 @@
+{
+  "apiVersion": "striatum.dev/v1alpha2",
+  "kind": "Skill",
+  "metadata": {
+    "name": "pr-review-triage",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "entrypoint": "SKILL.md",
+    "files": [
+      ".python-version",
+      "README.md",
+      "SKILL.md",
+      "pyproject.toml",
+      "src/pr_review_triage/__init__.py",
+      "src/pr_review_triage/api.py",
+      "src/pr_review_triage/classify.py",
+      "src/pr_review_triage/cli.py",
+      "src/pr_review_triage/py.typed",
+      "src/pr_review_triage/render.py",
+      "uv.lock"
+    ]
+  }
+}

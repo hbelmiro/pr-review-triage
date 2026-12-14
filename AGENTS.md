@@ -37,8 +37,16 @@ npx mega-linter-runner@beta --native --fix --filesonly --trust-repo-commands --p
 
 ## Skill packaging
 
-- This repo is a striatum skill: `SKILL.md` is the entrypoint. Do not add
-  `artifact.json` unless OCI packing is requested.
+- This repo is a striatum skill: `SKILL.md` is the entrypoint.
+- `artifact.json` is committed and lists **runtime files only**:
+  `SKILL.md`, `README.md`, `pyproject.toml`, `uv.lock`, `.python-version`,
+  and `src/**`. CI (`.dagger/`, `.github/`, `dagger.*`, `go.work`,
+  `.golangci.yml`), dev tooling (`.mega-linter.yml`, `.pre-commit-config.yaml`,
+  `.gitignore`, `cspell.json`), `AGENTS.md`, `docs/`, and `tests/` are
+  deliberately excluded. After changing tracked files, update `spec.files`
+  accordingly and run `striatum validate`.
+- Consequence: OCI/local-path packed installs carry no `tests/` or `docs/`.
+  Development happens from a git checkout, which has everything.
 - Users run the CLI via `uv run --project <skill-dir> pr-review-triage ...`;
   never document bare `pip`/`python` invocations.
 - `.venv/` is never committed.
