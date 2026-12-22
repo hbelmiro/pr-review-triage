@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           call: ci test
   lint:
     runs-on: ubuntu-26.04
@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           call: ci lint
   codegen:
     runs-on: ubuntu-26.04
@@ -34,6 +34,6 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: v1.0.0-beta.32
+          version: v1.0.0-beta.34
           verb: check
           args: --generated=true
