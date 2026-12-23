@@ -21,7 +21,9 @@ reviewer and classifies it:
 | Changes requested | another reviewer's CHANGES_REQUESTED review is the blocker (footnote names them) | no (waiting on author) |
 | Draft | draft PR | no |
 
-Output is a markdown table, ready to relay in chat.
+Output is a markdown table in category order; the agent then re-sorts it by
+importance first, then size, and adds a Size column before relaying it in
+chat (with `--json`, output is relayed as-is).
 
 ## Install
 
